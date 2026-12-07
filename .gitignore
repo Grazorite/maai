@@ -1,4 +1,4 @@
-# Only the presentation and publishing instructions belong in this public repository.
+# Only allowlisted public pages and assets belong in this repository.
 /*
 !/.gitignore
 !/.nojekyll
@@ -7,3 +7,16 @@
 !/styles.css
 !/script.js
 !/conversation-guide.html
+!/brand/
+/brand/*
+!/brand/index.html
+!/brand/brand.css
+!/brand/assets/
+/brand/assets/*
+!/brand/assets/MAAI-offbeat-counterstep-WIP-review.svg
+!/brand/assets/MAAI-offbeat-echo-WIP-review.svg
+!/brand/assets/MAAI-offbeat-lockup-WIP-review.svg
+!/brand/assets/maai-bilingual-ink-1600.png
+!/brand/assets/maai-bilingual-ink.svg
+!/brand/assets/maai-bilingual-white-1600.png
+!/brand/assets/maai-bilingual-white.svg

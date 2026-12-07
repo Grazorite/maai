@@ -31,7 +31,7 @@
     ['Learn, remember, explore', 'Choreography Lab', 'Learn short choreos within a set time, remember them after a break and try your own ideas.']
   ];
   const growth = [
-    ['Control', 'Can you engage what you mean to?'],
+    ['Control', 'Can you stay balanced as you shift weight and finish each move cleanly?'],
     ['Timing', 'Can you stay with the music as the rhythm changes?'],
     ['Memory', 'How much of the choreo can you remember in a session?'],
     ['Ideas', 'Which choices in your piece feel most like you?']
@@ -315,18 +315,23 @@
     document.title = `MAAI / ${slides[current].dataset.title}`;
     document.querySelectorAll('.overview-item').forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
     updateNotes();
-    if (updateHash && location.hash !== `#${current + 1}`) {
+    const stableId = slides[current].id;
+    const nextHash = stableId === 'slide-7' ? '#first-chapter' : stableId === 'slide-6' ? '#progress' : `#${current + 1}`;
+    if (updateHash && location.hash !== nextHash) {
       // Works from file:// too; hashchange is a safe fallback where History is restricted.
-      try { history.replaceState(null, '', `#${current + 1}`); }
-      catch { location.hash = String(current + 1); }
+      try { history.replaceState(null, '', nextHash); }
+      catch { location.hash = nextHash; }
     }
     transitionTo(previous, slides[current], backwards, !reducedMotion.matches && !notes.open);
     hasShown = true;
     if (focus) slides[current].focus({ preventScroll: true });
   }
   function readHash() {
+    const aliases = { '#first-chapter': 'slide-7', '#progress': 'slide-6' };
     const match = location.hash.match(/^#(?:slide-)?(\d+)$/);
-    showSlide(match ? Number(match[1]) - 1 : 0, { updateHash: false });
+    const stableId = aliases[location.hash] ?? (match ? `slide-${Number(match[1])}` : 'slide-1');
+    const index = slides.findIndex(slide => slide.id === stableId);
+    showSlide(index < 0 && match ? Number(match[1]) - 1 : Math.max(0, index), { updateHash: false });
   }
   function announce(message) {
     clearTimeout(toastTimer);
