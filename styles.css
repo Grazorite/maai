@@ -905,7 +905,7 @@ body:has(#intro-guide:not([hidden])) .masthead .masthead,.guide-page .masthead{g
 
 /* MAAI brand identity:start */
 .brand-lockup{display:block;width:168px;height:auto;flex-shrink:0}.brand{gap:0;flex-shrink:0}
-.cover h1.brand-heading{font-size:inherit;line-height:1;margin:0;min-width:0;flex:1}.cover-title.brand-title{width:100%;gap:clamp(12px,3vw,48px)}.brand-title .cover-jp{flex-shrink:0}.brand-cover{display:block;width:min(100%,1050px);height:auto;overflow:visible}
+.cover h1.brand-heading{font-size:inherit;line-height:1;margin:0;min-width:0;flex:1}.cover-title.brand-title{width:100%;gap:clamp(12px,3vw,48px)}.brand-title .cover-jp{flex-shrink:0;display:grid;grid-template-columns:1.2em;grid-auto-rows:1.2em;row-gap:.18em;justify-items:center;align-items:center;writing-mode:horizontal-tb;letter-spacing:normal;line-height:1;font-family:"Hiragino Sans",system-ui,sans-serif}.brand-title .cover-jp>span{display:block}.brand-cover{display:block;width:min(100%,1050px);height:auto;overflow:visible}
 @media(max-width:800px){.masthead .brand-lockup{width:168px}.cover .brand-cover{width:100%}}
 /* MAAI brand identity:end */
 
