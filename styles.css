@@ -921,3 +921,42 @@ body:has(#intro-guide:not([hidden])) .masthead .masthead,.guide-page .masthead{g
 .schedule .lab-panel p:last-child{font-size:clamp(17px,1.75vw,24px)}
 @media(max-width:800px){.schedule .lab-layout{grid-template-columns:minmax(0,1fr);gap:18px}.schedule .lab-rhythm{margin-bottom:20px}.schedule .title-row{margin-bottom:10px}}
 @media(max-width:360px){.masthead .brand-lockup{width:144px}}
+
+/* MAAI reading scale. Preserve the presentation's larger display hierarchy. */
+@media screen {
+:root{
+  --type-label:.875rem;
+  --type-body:clamp(1rem,.93rem + .44vw,1.375rem);
+  --type-card:clamp(1.375rem,1.21rem + .95vw,2.625rem);
+  --type-slide:clamp(2rem,1.48rem + 2.45vw,4rem);
+}
+.masthead .guide-link,.slide-position,.utilities button,.overview-item>span:last-child,.slide .footnote,.slide .small-copy{font-size:var(--type-label)}
+.slide .eyebrow,.dialog-heading .eyebrow,.guide-page .eyebrow{font-size:.8125rem}
+.slide h2,.vision .aim-statement h2,.schedule .title-row h2,.ownership h2,.progress-baseline h2{font-size:var(--type-slide);line-height:1.08}
+.slide h2 em{letter-spacing:inherit}
+.cover .cover-philosophy h2,.cover .cover-tagline{font-size:clamp(1.625rem,1.28rem + 1.55vw,3rem)}
+.invitation-together h2{font-size:clamp(2.125rem,1.23rem + 4.3vw,5.5rem)}
+.slide h3,.vision .aim-outcomes>div h3,.vision .aim-outcomes>div:last-child h3,.schedule .lab-panel h3,.contribution-map h3,.progress-baseline .progress-intro h3,.progress-example #growth-panel h3,.first-chapter .phase-step h3{font-size:var(--type-card);line-height:1.16}
+.slide p:not(.eyebrow):not(.footnote):not(.small-copy),.vision .aim-statement>p,.schedule .lab-panel p:last-child,.progress-example #growth-panel p,.invitation-together .invitation-copy>p:first-child{font-size:var(--type-body);line-height:1.48}
+#slide-1 p:is(#cover-commitment,.cover-commitment,.cover-details,.commitment-line,.pilot-commitment) {font-size:var(--type-label)}
+.slide p.invitation-question{font-size:clamp(1.25rem,1.11rem + .8vw,2rem)}
+.slide :is(h2,h3,p,button),.guide-page :is(h1,h2,li){overflow-wrap:anywhere}
+.vision .aim-statement>p,.vision .aim-outcomes>div:last-child h3,.space-dance{white-space:normal}
+.slide :is(.pillar-tabs,.lab-tabs,.progress-tabs) button,.notes-footer button{font-size:clamp(1rem,.92rem + .5vw,1.5rem);line-height:1.28}
+#notes-content p,.guide-section li,.guide-section p{font-size:var(--type-body);line-height:1.6}
+.guide-page h1,.guide-page.is-embedded h1{font-size:clamp(2.125rem,1.57rem + 2.45vw,4.5rem);line-height:1.06}
+.guide-section h2,.guide-dialog .dialog-heading h2{font-size:clamp(1.375rem,1.22rem + .7vw,2rem);line-height:1.22}
+.guide-section>.guide-step{font-size:clamp(1.125rem,.91rem + .9vw,1.875rem)}
+.guide-actions a,.guide-actions .small-copy,.dialog-hint{font-size:var(--type-label)}
+.progress-example #growth-panel{height:auto;min-height:12rem}
+@media(max-width:800px){
+  .controls{gap:.375rem}
+  .utilities{min-width:0;flex-wrap:wrap;justify-content:center;gap:0 .45rem}
+  .utilities button{padding:3px 0;overflow-wrap:anywhere;max-width:100%}
+  .slide-position,.slide-arrows{flex-shrink:0}
+  .vision .aim-statement .space-heading{grid-template-columns:minmax(0,1fr)}
+  .progress-example{height:auto;min-height:0}
+  .progress-example .check-in-note{position:static;margin-top:1.1rem}
+  .masthead .masthead-label,.guide-page .masthead-label{white-space:normal;text-align:right}
+}
+}
