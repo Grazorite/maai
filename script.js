@@ -26,10 +26,6 @@
     ['Strength & conditioning', 'Build the strength, stability and stamina that support all of this. We’ll focus on glutes, core and upper body.'],
     ['Pickup & retention', 'Learn choreography in less time. Understand the details, dance it accurately and remember it without following me.']
   ];
-  const labs = [
-    ['Work on the basics', 'Technical Lab', 'Practise drills for a core skill, then use them to experiment with combos.'],
-    ['Learn, remember, explore', 'Choreography Lab', 'Practise the drills, then apply them in a short choreo.']
-  ];
   const growth = [
     ['Control', 'Can you stay balanced as you shift weight and finish each move cleanly?'],
     ['Timing', 'Can you stay with the music as the rhythm changes?'],
@@ -303,7 +299,6 @@
     });
     current = next;
     if (slides[current].id === 'slide-3') selectPillar.reset();
-    if (slides[current].id === 'slide-4') selectLab.reset();
     if (slides[current].id === 'slide-6') selectGrowth.reset();
     slides[current].scrollTop = 0;
     document.body.dataset.theme = slides[current].dataset.theme;
@@ -397,30 +392,6 @@
     $('#pillar-heading').textContent = pillars[index][0];
     $('#pillar-copy').textContent = pillars[index][1];
   }, true);
-  // Reserve the larger lab explanation at every width, without exposing duplicate copy.
-  const labPanel = $('#lab-panel');
-  const labContent = document.createElement('div');
-  labContent.className = 'lab-content';
-  labContent.append(...labPanel.childNodes);
-  labPanel.append(labContent);
-  labs.forEach(([kicker, heading, copy]) => {
-    const reference = document.createElement('div');
-    reference.className = 'lab-size-reference';
-    reference.setAttribute('aria-hidden', 'true');
-    reference.inert = true;
-    [kicker, heading, copy].forEach((text, index) => {
-      const element = document.createElement(index === 1 ? 'h3' : 'p');
-      if (index === 0) element.className = 'eyebrow';
-      element.textContent = text;
-      reference.append(element);
-    });
-    labPanel.append(reference);
-  });
-  const selectLab = setupTabs('[data-lab]', '#lab-panel', index => {
-    $('#lab-kicker').textContent = labs[index][0];
-    $('#lab-heading').textContent = labs[index][1];
-    $('#lab-copy').textContent = labs[index][2];
-  });
   const selectGrowth = setupTabs('[data-growth]', '#growth-panel', index => {
     $('#growth-heading').textContent = growth[index][0];
     $('#growth-copy').textContent = growth[index][1];

@@ -662,10 +662,10 @@ body:has(#intro-guide:not([hidden])) .masthead .masthead,.guide-page .masthead{g
 @media(max-width:800px){.pillars-layout{grid-template-columns:minmax(0,1fr);gap:40px}.skill-structure{grid-template-rows:120px 154px 88px;--tier-gap:24px;--core-gap:7px}.skill-structure button strong{font-size:clamp(17px,3.8vw,25px)}.skill-structure .application-row strong,.skill-structure .foundation-tier strong{font-size:25px}.skill-structure .tier-label{font-size:11px!important}.application-row{gap:7px}.skill-structure .application-row strong{font-size:23px}.skill-structure .application-row .tier-label{font-size:10px!important;letter-spacing:0}.core-row button{padding:10px 5px!important}.pillars .pillar-panel{padding:24px 18px;min-height:260px}.pillars .pillar-panel h3{font-size:34px}.pillars .pillar-panel p{font-size:20px}}
 
 /* The opening explains our interpretation of MAAI in two short thoughts. */
-.cover-philosophy{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:6vw;padding-right:0}
+.cover-philosophy{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:clamp(8px,1.2vw,16px);padding-right:0}
 .cover-philosophy h2{font-size:clamp(30px,3vw,42px);line-height:1.16;letter-spacing:-.035em;margin:0}
 .cover-philosophy p{font-size:clamp(22px,1.9vw,28px);line-height:1.45;margin:0;max-width:36em}
-@media(max-width:800px){.cover-philosophy{grid-template-columns:1fr;gap:20px}.cover-philosophy h2{font-size:30px}.cover-philosophy p{font-size:20px}.cover{overflow-y:auto}}
+@media(max-width:800px){.cover-philosophy{gap:10px}.cover-philosophy h2{font-size:30px}.cover-philosophy p{font-size:20px}.cover{overflow-y:auto}}
 
 /* Label the layers outside the cards, leaving their connections uninterrupted. */
 .skill-structure{grid-template-columns:100px minmax(0,1fr);column-gap:14px}
@@ -905,10 +905,19 @@ body:has(#intro-guide:not([hidden])) .masthead .masthead,.guide-page .masthead{g
 
 /* MAAI brand identity:start */
 .brand-lockup{display:block;width:168px;height:auto;flex-shrink:0}.brand{gap:0;flex-shrink:0}
-.cover h1.brand-heading{font-size:inherit;line-height:1;margin:0;min-width:0;flex:1}.cover-title.brand-title{width:100%;gap:clamp(12px,3vw,48px)}.brand-title .cover-jp{flex:none;display:block;width:clamp(24px,6vw,65px);height:auto;overflow:hidden}#cover-commitment{color:var(--accent)}.brand-cover{display:block;width:min(100%,1050px);height:auto;overflow:visible}
+.cover h1.brand-heading{font-size:inherit;line-height:1;margin:0;min-width:0;flex:1}.cover-title.brand-title{width:100%;gap:clamp(12px,3vw,48px)}.brand-title .cover-jp{flex:none;display:block;width:clamp(24px,6vw,65px);height:auto;overflow:hidden}#cover-commitment{color:var(--accent)}.brand-cover{display:block;width:min(100%,1050px);height:auto;overflow:hidden}
 @media(max-width:800px){.masthead .brand-lockup{width:168px}.cover .brand-cover{width:100%}}
 /* MAAI brand identity:end */
 
 /* Separate the site link from the slide menu. */
 .overview-dialog .brand-page-link{margin:20px 0 0;padding-top:12px;border-top:1px solid currentColor}
 .overview-dialog .brand-page-link a{display:inline-flex;min-height:44px;align-items:center;gap:.45em;text-underline-offset:.22em}
+
+/* Keep both lab formats readable on entry, without a second interaction. */
+.schedule .lab-rhythm{margin:0 auto clamp(20px,4vw,38px);max-width:1040px;color:var(--ink);font-size:clamp(16px,1.9vw,24px);line-height:1.35}
+.schedule .lab-layout{max-width:1040px;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,56px)}
+.schedule .lab-panel{display:block;grid-row:auto;text-align:left;min-height:0;padding:clamp(20px,3.4vw,44px)}
+.schedule .lab-panel h3{font-size:clamp(24px,3vw,42px);line-height:1.12}
+.schedule .lab-panel p:last-child{font-size:clamp(17px,1.75vw,24px)}
+@media(max-width:800px){.schedule .lab-layout{grid-template-columns:minmax(0,1fr);gap:18px}.schedule .lab-rhythm{margin-bottom:20px}.schedule .title-row{margin-bottom:10px}}
+@media(max-width:360px){.masthead .brand-lockup{width:144px}}
