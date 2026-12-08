@@ -27,8 +27,8 @@
     ['Pickup & retention', 'Learn choreography in less time. Understand the details, dance it accurately and remember it without following me.']
   ];
   const labs = [
-    ['Work on the basics', 'Technical Lab', 'Work on a core skill, practise drills and share what you’ve found.'],
-    ['Learn, remember, explore', 'Choreography Lab', 'Learn short choreos within a set time, remember them after a break and try your own ideas.']
+    ['Work on the basics', 'Technical Lab', 'Practise drills for a core skill, then use them to experiment with combos.'],
+    ['Learn, remember, explore', 'Choreography Lab', 'Practise the drills, then apply them in a short choreo.']
   ];
   const growth = [
     ['Control', 'Can you stay balanced as you shift weight and finish each move cleanly?'],
