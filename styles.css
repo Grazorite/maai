@@ -960,3 +960,12 @@ body:has(#intro-guide:not([hidden])) .masthead .masthead,.guide-page .masthead{g
   .masthead .masthead-label,.guide-page .masthead-label{white-space:normal;text-align:right}
 }
 }
+
+/* Compact layout for the approved wordmark. Keep its home target easy to tap. */
+.masthead .brand-lockup{width:112px}
+.masthead .brand{min-height:44px;display:flex;align-items:center}
+.cover .brand-cover{width:min(76%,650px);margin-inline:auto}
+@media(max-width:800px){
+  .masthead .brand-lockup{width:108px}
+  .cover .brand-cover{width:min(80%,390px)}
+}
