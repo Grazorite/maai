@@ -25,3 +25,9 @@
   .mast img{max-width:100%}
   .mast>a{min-width:0}
 }
+
+/* Approved horizontal wordmark */
+.assets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.assets img{display:block;min-height:44px}
+.offbeat img{display:block;width:min(100%,460px);height:auto}
+@media(max-width:540px){.assets{grid-template-columns:1fr}.assets>div{padding:16px}.assets img{width:min(100%,280px);margin-inline:auto}}
