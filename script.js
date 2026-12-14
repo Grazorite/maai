@@ -236,6 +236,8 @@
   const contentResize = new ResizeObserver(refreshFrames);
   slides.forEach(slide => {
     contentResize.observe(slide);
+    const coverTitles = slide.querySelector('.cover-opening');
+    if (coverTitles) contentResize.observe(coverTitles);
     slide.querySelectorAll('[role="tabpanel"]').forEach(panel => contentResize.observe(panel));
   });
   document.fonts.ready.then(refreshFrames);
